@@ -1,0 +1,4 @@
+config.json
+.env
+data/*
+node_modules/
