@@ -62,4 +62,5 @@ do {
     current_day = current_day === A_DAY ? B_DAY : A_DAY;
 } while (start.isSame(current, 'year'));
 
-writeFileSync(outputFile, schedule);
+const json_opts = { spaces: 2 };
+writeFileSync(outputFile, schedule, json_opts);
