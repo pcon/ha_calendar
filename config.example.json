@@ -1,0 +1,6 @@
+{
+    "home_assistant": {
+        "server": "https://assist.example.com",
+        "token": "XXXXX"
+    }
+}

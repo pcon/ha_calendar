@@ -48,13 +48,16 @@ const schedule = readFileSync(opts.file);
 const isTrackout = isTrackoutGeneral.bind(null, schedule.trackout);
 const isHoliday = isDateInList.bind(null, schedule.holidays);
 const isWorkday = isDateInList.bind(null, schedule.workdays);
+const isVacation = isDateInList.bind(null, schedule.vacations);
 
 do {
-    if (
+    if (isTrackout(current)) {
+        current_day = current_day === A_DAY ? B_DAY : A_DAY;
+    } else if (
         !isWeekend(current) &&
-        !isTrackout(current) &&
         !isWorkday(current) &&
-        !isHoliday(current)
+        !isHoliday(current) &&
+        !isVacation(current)
     ) {
         schedule.schedule[current.format('YYYY-MM-DD')] = current_day;
         current_day = current_day === A_DAY ? B_DAY : A_DAY;

@@ -1,0 +1,74 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "school.schema.json",
+    "title": "School schedule",
+    "description": "A school schedule for a year round track",
+    "type": "object",
+    "properties": {
+        "schedule": {
+            "description": "The A day / B day schedule",
+            "type": "object",
+            "allOf": [
+                {
+                    "propertyNames": {
+                        "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$"
+                    },
+                    "patternProperties": {
+                        "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$": {
+                            "type": "string",
+                            "enum": ["A", "B"]
+                        }
+                    }
+                }
+            ]
+        },
+        "trackout": {
+            "description": "Track out days",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "start": {
+                        "description": "The start of the trackout",
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$"
+                    },
+                    "end": {
+                        "description": "The end of the trackout",
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$"
+                    }
+                },
+                "required": ["start", "end"]
+            }
+        },
+        "workdays": {
+            "description": "Teacher workdays",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$"
+            },
+            "uniqueItems": true
+        },
+        "holidays": {
+            "description": "Holidays",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$"
+            },
+            "uniqueItems": true
+        },
+        "vacations": {
+            "description": "Vacations",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$"
+            },
+            "uniqueItems": true
+        }
+    },
+    "required": ["schedule", "trackout", "workdays", "holidays", "vacations"]
+}

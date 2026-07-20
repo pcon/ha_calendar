@@ -1,0 +1,40 @@
+{
+    "schedule": {
+        "YYYY-MM-01": "A",
+        "YYYY-MM-02": "B",
+        "YYYY-MM-03": "A",
+        "YYYY-MM-04": "B",
+        "YYYY-MM-05": "A",
+        "YYYY-MM-06": "B"
+    },
+    "trackout": [
+        { "start": "YYYY-MM-DD", "end": "YYYY-MM-DD" },
+        { "start": "YYYY-MM-DD", "end": "YYYY-MM-DD" },
+        { "start": "YYYY-MM-DD", "end": "YYYY-MM-DD" },
+        { "start": "YYYY-MM-DD", "end": "YYYY-MM-DD" }
+    ],
+    "workdays": [
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD"
+    ],
+    "holidays": [
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD"
+    ],
+    "vacations": [
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD",
+        "YYYY-MM-DD"
+    ]
+}
